@@ -33,6 +33,9 @@ python3 -m prompt_scanner examples/suspicious.txt
 # JSON output for pipelines
 python3 -m prompt_scanner --format json examples/suspicious.txt
 
+# SARIF 2.1.0 for code-scanning dashboards / CI upload
+python3 -m prompt_scanner --format sarif --fail-on never examples/suspicious.txt > report.sarif
+
 # Scan stdin, only fail on high severity
 cat retrieved.txt | python3 -m prompt_scanner --fail-on high
 ```
@@ -54,6 +57,7 @@ for finding in scan_text(untrusted_text):
 ```bash
 python3 -m unittest discover -s tests -v
 ```
+
 
 ## Limitations
 

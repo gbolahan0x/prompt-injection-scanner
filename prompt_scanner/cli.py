@@ -10,6 +10,7 @@ import argparse
 import json
 import sys
 
+from .sarif import to_sarif
 from .scanner import scan_text
 
 _SEVERITY_RANK = {"low": 1, "medium": 2, "high": 3}
@@ -21,7 +22,7 @@ def main(argv: list[str] | None = None) -> int:
         description="First-pass heuristic scan for prompt-injection patterns.",
     )
     parser.add_argument("files", nargs="*", help="Files to scan ('-' or none = stdin)")
-    parser.add_argument("--format", choices=["text", "json"], default="text")
+    parser.add_argument("--format", choices=["text", "json", "sarif"], default="text")
     parser.add_argument(
         "--fail-on",
         choices=["low", "medium", "high", "never"],
@@ -54,6 +55,8 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.format == "json":
         print(json.dumps(results, indent=2))
+    elif args.format == "sarif":
+        print(json.dumps(to_sarif(results), indent=2))
     else:
         any_findings = False
         for label, findings in results.items():

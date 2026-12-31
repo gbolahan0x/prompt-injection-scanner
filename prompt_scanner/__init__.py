@@ -3,4 +3,4 @@
 from .scanner import Finding, scan_text
 
 __all__ = ["Finding", "scan_text"]
-__version__ = "0.1.0"
+__version__ = "0.2.0"
